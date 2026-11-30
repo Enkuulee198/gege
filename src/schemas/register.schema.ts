@@ -1,0 +1,41 @@
+import { z } from "zod";
+
+const name = z
+  .string()
+  .trim()
+  .min(2, "Enter at least 2 letters.")
+  .regex(/^\p{L}+$/u, "Use letters only.");
+
+const formFields = z.object({
+  firstName: name,
+  lastName: name,
+  email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address.")),
+  phoneNumber: z.string().regex(/^\d{8}$/, "Enter exactly 8 digits."),
+  dateOfBirth: z.iso.date("Choose a valid date."),
+  profileImage: z.file("Choose a profile image."),
+  password: z
+    .string()
+    .min(8, "Use at least 8 characters.")
+    .regex(/[A-Z]/, "Add an uppercase letter.")
+    .regex(/[a-z]/, "Add a lowercase letter.")
+    .regex(/[0-9]/, "Add a number.")
+    .regex(/[^A-Za-z0-9\s]/, "Add a special character."),
+  confirmPassword: z.string().min(1, "Confirm your password."),
+});
+
+const passwordsMatch = (values: z.infer<typeof formFields>) => values?.password === values?.confirmPassword;
+
+export const registrationFormSchema = formFields.refine(passwordsMatch, {
+  message: "Passwords do not match.",
+  path: ["confirmPassword"],
+  when: () => true,
+});
+
+export type RegistrationPayload = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  dateOfBirth: string;
+  profileImage: string;
+};
