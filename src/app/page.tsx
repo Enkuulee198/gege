@@ -1,14 +1,16 @@
+
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
+
 import GlassSurface from "@/components/animated/GlassSurface";
 import { RegisterForm } from "@/components/register/form/RegisterForm";
+
 import Particles from "@/components/animated/Particles";
 import SlicedWaves from "@/components/animated/SlicedWaves";
 import Shuffle from "@/components/animated/Shuffle";
 import Crosshair from "@/components/animated/Crosshair";
-
 import FallingText from "@/components/animated/FallingText";
 
 const headline =
@@ -25,9 +27,11 @@ const Home = () => {
         targetEffect="lock"
         showCoordinates={true}
         clickPulse={true}
+        style={{}}
       />
+
       <div className="pointer-events-none fixed inset-0 -z-10">
-        <SlicedWaves />
+        <SlicedWaves dpr={1} />
 
         <Particles
           particleColors={["#9955ff", "#ce96ff", "#7b72ff"]}
@@ -43,6 +47,8 @@ const Home = () => {
           driftSpeed={0.8}
           alphaParticles
           disableRotation
+          pixelRatio={1}
+          style={{}}
         />
       </div>
 
@@ -74,30 +80,33 @@ const Home = () => {
             triggerOnce={true}
             triggerOnHover={false}
             className="h-48 w-full whitespace-pre-line text-4xl font-serif font-bold leading-tight text-[#faf5ff] sm:h-56 sm:text-5xl md:h-64 lg:h-80 xl:h-96 2xl:h-112"
+            onShuffleComplete={() => {}}
+            colorFrom="#9955ff"
+            colorTo="#ce96ff"
+            color="#faf5ff"
+            accentColor="#7b72ff"
           />
 
-          <div className="relative mx-[5%] mt-4 h-[140px] w-[90%]">
-            <div style={{ height: "400px", position: "relative" }}>
-              <FallingText
-                text="Some sentences are built to last. This one falls apart on contact."
-                highlightWords={["falls", "apart"]}
-                trigger="hover"
-                fontSize="2rem"
-                gravity={1}
-                restoreDelay={2}
-                variant="text"
-                split="words"
-                order="random"
-                bounciness={0.2}
-                scatter={0.5}
-                stagger={0.03}
-                cursorPush={0.5}
-                mouseConstraintStiffness={0.2}
-                accentColor="#5b8cff"
-                draggable
-                wireframes={false}
-              />
-            </div>
+          <div className="relative mx-[5%] mt-4 h-[400px] w-[90%]">
+            <FallingText
+              text="Some sentences are built to last. This one falls apart on contact."
+              highlightWords={["falls", "apart"]}
+              trigger="hover"
+              fontSize="2rem"
+              gravity={1}
+              restoreDelay={2}
+              variant="text"
+              split="words"
+              order="random"
+              bounciness={0.2}
+              scatter={0.5}
+              stagger={0.03}
+              cursorPush={0.5}
+              mouseConstraintStiffness={0.2}
+              accentColor="#5b8cff"
+              draggable
+              wireframes={false}
+            />
           </div>
         </section>
 
