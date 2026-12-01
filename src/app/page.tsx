@@ -6,6 +6,10 @@ import GlassSurface from "@/components/animated/GlassSurface";
 import { RegisterForm } from "@/components/register/form/RegisterForm";
 import Particles from "@/components/animated/Particles";
 import SlicedWaves from "@/components/animated/SlicedWaves";
+import Shuffle from "@/components/animated/Shuffle";
+import Crosshair from "@/components/animated/Crosshair";
+
+import FallingText from "@/components/animated/FallingText";
 
 const headline =
   "Every great story\nbegins with a name.\nLet this be the start\nof yours.";
@@ -14,6 +18,14 @@ const Home = () => {
   return (
     <div className="isolate mx-auto flex min-h-dvh w-full max-w-[86rem] flex-col px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
       {/* Background */}
+      <Crosshair
+        color="#ffffff"
+        thickness={1}
+        opacity={0.85}
+        targetEffect="lock"
+        showCoordinates={true}
+        clickPulse={true}
+      />
       <div className="pointer-events-none fixed inset-0 -z-10">
         <SlicedWaves />
 
@@ -50,14 +62,43 @@ const Home = () => {
       {/* Main */}
       <main className="relative z-10 mx-auto grid min-h-0 w-full max-w-[38rem] flex-1 grid-cols-1 content-center gap-2 py-3 sm:py-5 lg:max-w-[76rem] lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-8 xl:gap-20">
         <section className="relative z-10 min-w-0">
-          <h1 className="h-48 w-full whitespace-pre-line text-[#faf5ff] sm:h-56 md:h-64 lg:h-80 xl:h-96 2xl:h-112">
-            {headline}
-          </h1>
+          <Shuffle
+            text={headline}
+            tag="h1"
+            textAlign="left"
+            shuffleDirection="right"
+            duration={0.6}
+            shuffleTimes={2}
+            animationMode="random"
+            stagger={0.04}
+            triggerOnce={true}
+            triggerOnHover={false}
+            className="h-48 w-full whitespace-pre-line text-4xl font-serif font-bold leading-tight text-[#faf5ff] sm:h-56 sm:text-5xl md:h-64 lg:h-80 xl:h-96 2xl:h-112"
+          />
 
-          <p className="mx-[5%] mt-2 hidden max-w-[31ch] leading-relaxed text-[#cfc2df] lg:block">
-            Create your Astra profile in three steps. Your progress is saved
-            each time you select Continue.
-          </p>
+          <div className="relative mx-[5%] mt-4 h-[140px] w-[90%]">
+            <div style={{ height: "400px", position: "relative" }}>
+              <FallingText
+                text="Some sentences are built to last. This one falls apart on contact."
+                highlightWords={["falls", "apart"]}
+                trigger="hover"
+                fontSize="2rem"
+                gravity={1}
+                restoreDelay={2}
+                variant="text"
+                split="words"
+                order="random"
+                bounciness={0.2}
+                scatter={0.5}
+                stagger={0.03}
+                cursorPush={0.5}
+                mouseConstraintStiffness={0.2}
+                accentColor="#5b8cff"
+                draggable
+                wireframes={false}
+              />
+            </div>
+          </div>
         </section>
 
         {/* Register Form */}
